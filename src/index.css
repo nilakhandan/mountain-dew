@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dew-dark text-white font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-neon-green text-dew-dark;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-neon-green via-white to-neon-green bg-clip-text text-transparent;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(124, 252, 0, 0.5), 0 0 40px rgba(124, 252, 0, 0.3);
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-neon-green text-dew-dark font-display font-bold rounded-full
+           shadow-neon hover:shadow-neon-lg transition-all duration-300
+           hover:scale-105 relative overflow-hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent
+           -translate-x-full hover:translate-x-full transition-transform duration-700;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 bg-transparent border-2 border-neon-green text-neon-green font-display font-bold
+           rounded-full hover:bg-neon-green/10 transition-all duration-300 hover:shadow-neon;
+  }
+
+  .nav-link {
+    @apply relative text-white/80 hover:text-neon-green transition-colors duration-300 font-medium;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-green shadow-neon
+           transition-all duration-300 hover:w-full;
+  }
+
+  .btn-secondary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-neon-green/10 to-transparent
+           -translate-x-full hover:translate-x-full transition-transform duration-700;
+  }
+}
+
+@layer utilities {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #7CFC00;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float linear infinite;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, #7CFC00 0%, #fff 50%, #7CFC00 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dew-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neon-green/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neon-green/50;
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from {
+    --num: 0;
+  }
+  to {
+    --num: var(--target);
+  }
+}
+
+.counter-value {
+  animation: countUp 2s ease-out forwards;
+  animation-iteration-count: 1;
+}
